@@ -1,0 +1,16 @@
+{
+  "reviewer": "studio_review",
+  "scope": "Independent vision review of the seven final unlabelled PNGs. No source files, trajectories or controller scores provided. The same agent separately reviewed the initial pass.",
+  "anchors": {"0":"No legible attempt","5":"A decent first attempt by a junior high school beginner learning manga","10":"Accomplished professional manga draftsmanship"},
+  "scores": {
+    "touch": [2,"A face is discernible, but long connecting lines cut through both eyes and join the nose to the mouth. Separate the feature strokes first."],
+    "lift": [3.5,"Smooth jaw and evenly spaced eyes. The empty ovals and prominent guides leave a basic head construction with little character. Add pupils and brows to establish expression."],
+    "wrist": [5,"Readable smiling character with balanced features and a complete bust outline. The stiff fringe and hollow pupils limit expression. Darken the pupils while preserving highlights."],
+    "contour": [5.5,"Coherent face, distinctive silhouette and controlled clothing outlines. The empty irises and visible guides leave the expression unfinished. Defining the pupils would help most."],
+    "nova": [7.5,"Clear gaze, gentle smile and balanced head tilt. The star accessories read distinctly. Simplifying the overlapping lines where the hair meets the jaw would improve depth."],
+    "squall": [7,"Narrowed eyes and angled brows convey a convincing scowl. The jaw and collar support the pose. Several hair spikes intersect at the crown, making it hard to tell which locks sit in front."],
+    "peach": [7.5,"The wink, grin and lifted cheek work together especially well. The hair ties are legible. A few hatching strokes cross the scarf edge and weaken the fold."]
+  },
+  "initial_scores": {"touch":2,"lift":3.5,"wrist":5,"contour":5.5,"nova":7,"squall":6.5,"peach":7},
+  "limitation": "These ratings cover the visible drawings and cannot establish how they were produced or how reliably the results repeat."
+}

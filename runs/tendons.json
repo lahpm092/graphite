@@ -1,0 +1,57 @@
+{
+  "wrist": {
+    "thumb_FPL": 0.0,
+    "index_FDS": 0.0,
+    "index_FDP": 0.0,
+    "middle_FDS": 0.0,
+    "middle_FDP": 0.0,
+    "ring_FDS": 0.0,
+    "ring_FDP": 0.0,
+    "little_FDS": 0.0,
+    "little_FDP": 0.0
+  },
+  "contour": {
+    "thumb_FPL": 0.6905485673071521,
+    "index_FDS": 0.17474764655706565,
+    "index_FDP": 0.3031545486058391,
+    "middle_FDS": 0.19943931904078127,
+    "middle_FDP": 0.3698256551518533,
+    "ring_FDS": 0.0,
+    "ring_FDP": 0.0,
+    "little_FDS": 0.0,
+    "little_FDP": 0.0
+  },
+  "nova": {
+    "thumb_FPL": 0.7807122312580184,
+    "index_FDS": 0.1852780411707009,
+    "index_FDP": 0.28482431109424056,
+    "middle_FDS": 0.2199352344903076,
+    "middle_FDP": 0.40103287408075516,
+    "ring_FDS": 0.0,
+    "ring_FDP": 0.0,
+    "little_FDS": 0.0,
+    "little_FDP": 0.0
+  },
+  "squall": {
+    "thumb_FPL": 0.7367377551460912,
+    "index_FDS": 0.1777282790859509,
+    "index_FDP": 0.3059064881682261,
+    "middle_FDS": 0.22052806746476605,
+    "middle_FDP": 0.3820229083101765,
+    "ring_FDS": 0.0,
+    "ring_FDP": 0.0,
+    "little_FDS": 0.0,
+    "little_FDP": 0.0
+  },
+  "peach": {
+    "thumb_FPL": 0.7812623557838645,
+    "index_FDS": 0.17640806890718252,
+    "index_FDP": 0.3202062415932758,
+    "middle_FDS": 0.22679257336005776,
+    "middle_FDP": 0.39441955067484,
+    "ring_FDS": 0.0,
+    "ring_FDP": 0.0,
+    "little_FDS": 0.0,
+    "little_FDP": 0.0
+  }
+}

@@ -1,0 +1,15 @@
+build/
+.venv/
+__pycache__/
+.ruff_cache/
+*.tmp
+*.mp4
+Graphite.zip
+CHECKSUMS.sha256
+.DS_Store
+.env*
+/health.jsonl
+/speed.jsonl
+/search.json
+/pages.npz
+/heldout.npz

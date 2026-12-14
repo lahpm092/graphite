@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Graphite — Hand laboratory</title>
+    <style>
+      :root {
+        --ink: #112e31;
+        --panel: #193b3d;
+        --mint: #a5e3c9;
+        --accent: #ff784e;
+        --paper: #fcf5e4;
+        --rule: #426162;
+        accent-color: var(--accent);
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+        color: var(--paper);
+        background: var(--ink);
+      }
+      body,
+      button,
+      select,
+      input {
+        font-family: 'Avenir Next', 'Segoe UI', sans-serif;
+      }
+      button,
+      select {
+        cursor: pointer;
+        background: transparent;
+        color: inherit;
+        border: 1px solid var(--rule);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 9px 14px;
+        border-radius: 7px;
+      }
+      button:hover,
+      select:hover,
+      button:focus-visible {
+        border-color: var(--mint);
+        color: var(--mint);
+      }
+      button:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      button.active,
+      .primary {
+        background: var(--mint);
+        color: var(--ink);
+        border-color: var(--mint);
+      }
+      button.active:hover,
+      .primary:hover {
+        color: var(--ink);
+        filter: brightness(1.05);
+      }
+      select {
+        background: var(--panel);
+      }
+      header,
+      .row,
+      nav,
+      .bar,
+      .label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header {
+        height: 77px;
+        justify-content: space-between;
+        padding: 0 30px;
+        border-bottom: 1px solid var(--rule);
+      }
+      h1 {
+        font:
+          italic 950 34px 'Avenir Next Condensed',
+          'Arial Narrow',
+          sans-serif;
+        letter-spacing: -1.6px;
+        line-height: 1;
+        margin: 0;
+      }
+      .logo {
+        width: 14px;
+        height: 27px;
+        transform: skew(-20deg);
+        background: var(--accent);
+        margin-right: 2px;
+      }
+      small,
+      .eyebrow,
+      output,
+      time {
+        font:
+          600 12px Menlo,
+          Consolas,
+          monospace;
+        letter-spacing: 0.4px;
+      }
+      small,
+      .eyebrow {
+        color: var(--mint);
+        text-transform: uppercase;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 355px;
+        height: calc(100dvh - 77px);
+        min-height: 570px;
+      }
+      .stage {
+        display: flex;
+        min-height: 0;
+        flex-direction: column;
+      }
+      .bar {
+        padding: 13px 22px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      #field {
+        flex: 1;
+        position: relative;
+        background: #f6f1e4;
+        min-height: 270px;
+        overflow: hidden;
+      }
+      #art,
+      #draft {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+        touch-action: none;
+        cursor: grab;
+      }
+      #art:active {
+        cursor: grabbing;
+      }
+      #draft {
+        cursor: crosshair;
+      }
+      #hint {
+        position: absolute;
+        pointer-events: none;
+        left: 17px;
+        bottom: 16px;
+        font-size: 12px;
+        color: var(--ink);
+        background: #fcf8e7ed;
+        padding: 6px 13px;
+        border-radius: 5px;
+        font-weight: 600;
+      }
+      #status {
+        color: var(--accent);
+        font-size: 12px;
+      }
+      #play {
+        width: 91px;
+      }
+      #clock {
+        white-space: nowrap;
+      }
+      input {
+        min-width: 0;
+        cursor: pointer;
+        margin: 0;
+      }
+      #seek {
+        flex: 1;
+      }
+      aside {
+        overflow: auto;
+        border-left: 1px solid var(--rule);
+        background: var(--panel);
+        padding: 21px 25px;
+      }
+      aside h2 {
+        font-size: 29px;
+        letter-spacing: -0.7px;
+        margin: 3px 0 10px;
+        line-height: 1.17;
+      }
+      aside select {
+        width: 100%;
+        margin-top: 8px;
+        background: #112e31;
+      }
+      .block {
+        padding: 17px 0;
+        border-top: 1px solid var(--rule);
+      }
+      .block:first-child {
+        padding-top: 0;
+        border: none;
+      }
+      p {
+        font-size: 14px;
+        line-height: 1.5;
+        margin: 8px 0 0;
+        color: #d5e3d9;
+      }
+      .label {
+        justify-content: space-between;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .metric {
+        font:
+          700 32px 'Avenir Next',
+          sans-serif;
+        letter-spacing: -1px;
+      }
+      .accent {
+        color: var(--accent);
+      }
+      #meters > div {
+        display: grid;
+        grid-template-columns: 58px 1fr 70px;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .track {
+        height: 6px;
+        background: var(--rule);
+        border-radius: 2px;
+      }
+      .track i {
+        display: block;
+        background: var(--mint);
+        height: 100%;
+        border-radius: 2px;
+      }
+      #meters output {
+        text-align: right;
+      }
+      #spark {
+        width: 100%;
+        height: 42px;
+        display: block;
+      }
+      .angle {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .angle input {
+        width: 100%;
+      }
+      .angle output {
+        color: var(--mint);
+      }
+      .angle small {
+        font-size: 10px;
+        color: #b8c9c4;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #note {
+        color: var(--accent);
+      }
+      #lim {
+        font-size: 12px;
+      }
+      #views,
+      #presets,
+      .cluster {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .cluster button,
+      .bar button {
+        font-size: 13px;
+        padding: 8px 12px;
+      }
+      #draftbar {
+        height: 65px;
+      }
+      #labbar {
+        min-height: 63px;
+      }
+      @media (max-width: 1050px) {
+        header {
+          padding: 0 16px;
+        }
+        main {
+          grid-template-columns: minmax(0, 1fr) 303px;
+        }
+        aside {
+          padding: 18px;
+        }
+        .desk {
+          display: none;
+        }
+        .bar {
+          padding: 10px;
+        }
+        button,
+        select,
+        .bar button {
+          padding: 8px 9px;
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 790px) {
+        main {
+          display: flex;
+          flex-direction: column;
+          height: auto;
+        }
+        header {
+          flex-wrap: wrap;
+          height: auto;
+          padding: 12px;
+          gap: 14px;
+        }
+        h1 {
+          font-size: 27px;
+        }
+        .stage {
+          height: 72dvh;
+          min-height: 490px;
+        }
+        aside {
+          overflow: visible;
+          border: none;
+        }
+        nav {
+          gap: 5px;
+        }
+        #clock {
+          font-size: 10px;
+        }
+        .label {
+          font-size: 15px;
+        }
+        .bar {
+          gap: 5px;
+        }
+        #play {
+          width: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="row">
+        <div class="logo"></div>
+        <h1>GRAPHITE</h1>
+      </div>
+      <nav id="tabs">
+        <button data-tab="replay" class="active">Drawing lab</button
+        ><button data-tab="pose">Joint explorer</button><button data-tab="custom">Draw your own</button>
+      </nav>
+      <small class="desk">240 Hz &nbsp; / &nbsp; Offline</small>
+    </header>
+    <main>
+      <div class="stage">
+        <div class="bar">
+          <div id="views">
+            <button data-mode="0" class="active">Skin</button><button data-mode="1">Compression</button
+            ><button data-mode="2">Skeleton</button><button data-mode="3">Paper</button>
+          </div>
+          <div id="presets" hidden>
+            <button data-pose="open">Open</button><button data-pose="fist">Curl</button
+            ><button data-pose="tripod">Tripod</button><button data-pose="turn">Turn palm up</button>
+          </div>
+          <div class="cluster" id="camera">
+            <button id="zoom" title="Follow pencil point">Tip view</button
+            ><button id="reset">Reset view</button>
+          </div>
+        </div>
+        <div id="field">
+          <canvas id="art" aria-label="Simulated right hand and drawing surface"></canvas
+          ><canvas id="draft" hidden aria-label="Sketch your own strokes"></canvas
+          ><span id="hint">Loading the hand…</span>
+        </div>
+        <div class="bar" id="transport">
+          <button id="play" class="primary">Play</button>
+          <button id="restart" title="Go to beginning">Start</button>
+          <input type="range" id="seek" value="0" min="0" max="1000" aria-label="Time" />
+          <time id="clock"></time>
+          <select id="speed" aria-label="Playback speed">
+            <option value=".25">¼×</option>
+            <option value="1">1×</option>
+            <option value="4">4×</option>
+            <option value="12" selected>12×</option>
+            <option value="24">24×</option>
+          </select>
+        </div>
+        <div class="bar" id="labbar" hidden>
+          <small>Angle demonstration</small><span>Drag the model to rotate it. Scroll to zoom.</span>
+        </div>
+        <div class="bar" id="draftbar" hidden>
+          <button id="undo">Undo</button><button id="clear">Clear</button
+          ><button id="try" class="primary">Run through hand</button>
+        </div>
+      </div>
+      <aside>
+        <div id="drawpanel">
+          <div class="block">
+            <label class="eyebrow" for="page">Stroke plan</label>
+            <select id="page">
+              <optgroup label="Portraits">
+                <option value="nova">Nova</option>
+                <option value="peach">Peach</option>
+                <option value="squall">Squall</option>
+              </optgroup>
+              <optgroup label="Earlier checkpoints">
+                <option value="touch">01 · First contact</option>
+                <option value="lift">02 · Lift</option>
+                <option value="wrist">03 · Wrist</option>
+                <option value="contour">04 · Contour</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="block">
+            <label class="eyebrow" for="rule">Motor program</label>
+            <select id="rule">
+              <option value="touch">01 · Arm only</option>
+              <option value="lift">02 · Lift between strokes</option>
+              <option value="wrist">03 · Wrist and lead</option>
+              <option value="tripod">04 · Tripod motion</option>
+              <option value="inverse">05 · Full control</option>
+            </select>
+            <p id="metrics"></p>
+            <p id="note"></p>
+          </div>
+          <div class="block">
+            <div class="label"><small>Tip force</small><span id="status"></span></div>
+            <div class="metric" id="force">0.00 N</div>
+            <canvas width="568" height="84" id="spark"></canvas>
+          </div>
+          <div class="block">
+            <small>Pad compression</small>
+            <div id="meters"></div>
+          </div>
+          <div class="block" id="critique">
+            <div class="label"><small>Visual review</small><output class="accent" id="rating"></output></div>
+            <p id="feedback"></p>
+          </div>
+          <div class="block">
+            <button id="trace">Save motion CSV</button>
+            <p id="lim">
+              A reduced model of a seated grip. The scores refer to the original RTX paper images. Playback
+              repeats the mechanics at 240 Hz with a lighter display mesh.
+            </p>
+          </div>
+        </div>
+        <div id="posepanel" hidden>
+          <h2>26 angles</h2>
+          <p>
+            Explore one joint group at a time. Negative flexion means extension. Positive deviation points
+            toward the thumb.
+          </p>
+          <select id="joint" aria-label="Joint group">
+            <option>Forearm and wrist</option>
+            <option>Thumb</option>
+            <option>Index</option>
+            <option>Middle</option>
+            <option>Ring</option>
+            <option>Little</option>
+            <option>Palm arch</option>
+          </select>
+          <div id="angles"></div>
+          <div class="block" id="excursion"></div>
+          <p id="muscle"></p>
+          <p>
+            Finger spread narrows with knuckle flexion. The coral dots mark the three gripping fingers.
+            Endpoint poses illustrate the coordinate limits. They do not test whole-hand collisions.
+          </p>
+        </div>
+        <div id="userpanel" hidden>
+          <small>Custom input</small>
+          <h2>Try a gesture</h2>
+          <p>
+            Draw inside the paper. Try a signature, a spiral, or a tiny face. Each lift creates a new stroke.
+          </p>
+          <p>
+            The hand will replay your plan under the same contact forces as the portraits. Change the motor
+            program after the replay to compare results.
+          </p>
+          <p id="customstats"></p>
+        </div>
+      </aside>
+    </main>
+    <script>
+      /*DATA*/
+    </script>
+    <script>
+      /*CODE*/
+    </script>
+  </body>
+</html>
